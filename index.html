@@ -2,6 +2,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Navalha de Ouro</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap">
 <style>
   label, select, input, button {
     display: block;
@@ -26,6 +27,8 @@
     border: none;
   }
     li button {
+          display: inline-block;
+    margin-right: 8px;
     width: auto;
     padding: 8px 12px;
     margin-top: 8px;
@@ -34,10 +37,198 @@
     color: #b00020;
     border: 1px solid #b00020;
   }
+      body {
+    max-width: none;
+    padding: 0;
+    background: #f4ecdd;
+    color: #241a10;
+    font-family: Archivo, Arial, sans-serif;
+    line-height: 1.5;
+  }
+  .topo {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    box-sizing: border-box;
+    max-width: 672px;
+    min-height: 220px;
+    margin: 0 auto;
+    padding: 20px;
+    background: linear-gradient(160deg, #161210, #2b2119);
+  }
+  h1, h2 {
+    font-family: "Barlow Condensed", Arial, sans-serif;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    line-height: 1;
+  }
+  h1 { margin: 0; font-size: 52px; font-weight: 700; color: #f3ead9; }
+  .topo p { margin: 8px 0 0; font-size: 15px; color: #f3ead9; }
+  h2 { margin: 36px 0 14px; font-size: 32px; }
+  .pagina { max-width: 640px; margin: 0 auto; padding: 16px 16px 48px; }
+      .cartao, li {
+    background: #fffaf0;
+    border: 1px solid #ddcdb0;
+    border-radius: 14px;
+    box-shadow: 0 2px 8px rgba(36, 26, 16, 0.06);
+  }
+  .cartao { padding: 20px; }
+  label { margin-bottom: 6px; font-weight: 600; }
+  select, input {
+    margin-bottom: 20px;
+    min-height: 54px;
+    font-family: inherit;
+    font-size: 17px;
+    background: white;
+    color: #241a10;
+    border: 1px solid #a8926d;
+    border-radius: 12px;
+  }
+  option:disabled { color: #9a8d78; }
+  #mensagem { margin: 8px 0 0; font-weight: 600; }
+      button { font-family: inherit; border-radius: 999px; cursor: pointer; }
+  .cartao > button {
+    min-height: 60px;
+    background: #b06a2c;
+    color: #fff7ea;
+    font-size: 20px;
+    font-weight: 700;
+  }
+  .cartao > button:hover { background: #96571f; }
+  #esperas button, .cartao > #desistir {
+    min-height: 46px;
+    padding: 10px;
+    background: #efe3cd;
+    color: #5f5039;
+    border: 1px solid #ddcdb0;
+    font-size: 16px;
+    font-weight: 500;
+  }
+  #aviso { margin: 0; }
+  #aviso:not(:empty) {
+    margin-bottom: 16px;
+    padding: 14px 16px;
+    background: #efe3cd;
+    border: 2px solid #b06a2c;
+    border-radius: 14px;
+  }
+      ul { margin: 0; padding: 0; list-style: none; }
+  li { margin-bottom: 12px; padding: 16px; color: #6b5c46; }
+  li strong { display: block; font-size: 17px; font-weight: 600; color: #241a10; }
+  li br { clear: left; }
+  .letra {
+    float: left;
+    width: 48px;
+    margin-right: 12px;
+    border-radius: 50%;
+    background: #b06a2c;
+    color: #fff7ea;
+    font: 700 24px/48px "Barlow Condensed", Arial, sans-serif;
+    text-align: center;
+  }
+  li button {
+    width: calc(50% - 4px);
+    min-height: 48px;
+    margin: 14px 0 10px;
+    padding: 10px;
+    font-size: 16px;
+    font-weight: 700;
+    background: transparent;
+  }
+  li button:nth-of-type(1) { margin-right: 8px; color: #b34a32; border-color: #b34a32; }
+  li button:nth-of-type(2) { color: #fff7ea; background: #b06a2c; border-color: #b06a2c; }
+  li button:nth-of-type(3) { width: 100%; margin-top: 0; color: white; background: #4c7a34; border-color: #4c7a34; }
+  @media (min-width: 600px) {
+    li button, li button:nth-of-type(3) { width: calc(33.33% - 6px); margin-top: 14px; }
+    li button:nth-of-type(2) { margin-right: 8px; }
+  }
+      #proximo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+    padding: 16px;
+    background: #fffaf0;
+    border: 1px solid #b06a2c;
+    border-radius: 14px;
+  }
+  #proximo p { flex: 1; margin: 0; }
+  #pegar {
+    width: auto;
+    min-height: 48px;
+    margin: 0;
+    padding: 10px 18px;
+    background: #b06a2c;
+    color: #fff7ea;
+    font-weight: 700;
+  }
+      .telefone { display: block; margin-left: 60px; }
+  .letra { margin-bottom: 22px; }
+  li br { display: none; }
+      h3 {
+    margin: 24px 0 12px;
+    font-family: "Barlow Condensed", Arial, sans-serif;
+    font-size: 24px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    line-height: 1;
+  }
+  #listaPassados li { background: #efe3cd; box-shadow: none; }
+  #listaPassados strong { color: #5f5039; }
+  #listaPassados .letra { background: #8a7a62; }
+      .zap {
+    display: block;
+    box-sizing: border-box;
+    margin-top: 10px;
+    padding: 12px;
+    min-height: 48px;
+    border-radius: 999px;
+    background: #0f6b4f;
+    color: white;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+  }
+      [hidden] { display: none !important; }
+  .pagina { padding-bottom: 110px; }
+  .pagina > h2, [data-aba="horarios"] > h2 { margin-top: 12px; }
+  #mensagem:not(:empty) { margin: 16px 0; padding: 14px 16px; background: #fffaf0; border: 1px solid #b06a2c; border-radius: 14px; }
+  .menu { position: fixed; left: 0; right: 0; bottom: 0; display: flex; justify-content: center; background: #fffaf0; border-top: 1px solid #ddcdb0; }
+  .menu button { display: flex; flex-direction: column; align-items: center; gap: 2px; max-width: 170px; margin: 0; padding: 10px 4px; background: transparent; color: #6b5c46; border-radius: 0; font-size: 13px; font-weight: 600; }
+  .menu button.ativa { color: #96571f; }
+  .menu svg { width: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+      #irAgendar { min-height: 60px; background: #b06a2c; color: #fff7ea; font-size: 20px; font-weight: 700; }
+  .opcao { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; padding: 16px; background: #fffaf0; color: #241a10; border: 1px solid #ddcdb0; border-radius: 14px; font-size: 17px; font-weight: 600; }
+  .opcao b { font-family: "Barlow Condensed", Arial, sans-serif; font-size: 24px; }
+  #cartoesBarbeiros { display: flex; gap: 8px; }
+  #cartoesBarbeiros .opcao { flex-direction: column; gap: 6px; }
+  #cartoesBarbeiros .letra { float: none; margin: 0; }
     </style>
-<h1>Barbearia Navalha de Ouro</h1>
+<div class="topo" data-aba="inicio">
+<h1>Navalha de Ouro</h1>
+<p>Barbearia · Escolha seu horário</p>
+</div>
+<div class="pagina">
+  <div id="proximo" data-aba="inicio">
+<p><strong id="tituloProximo"></strong> <span id="textoProximo"></span></p>
+<button id="pegar">Pegar esse</button>
+</div>
+<div data-aba="inicio">
+<button id="irAgendar">Agendar meu horário</button>
+<h2>Serviços</h2>
+<div id="cartoesServicos"></div>
+<h2>Quem corta</h2>
+<div id="cartoesBarbeiros"></div>
+</div>
+<p id="aviso" style="font-weight: bold"></p>
+<h2 data-aba="agendar">Agendar horário</h2>
+<div class="cartao" data-aba="agendar">
 <label for="nome">Seu nome</label>
 <input type="text" id="nome" placeholder="Digite seu nome">
+<label for="telefone">Seu WhatsApp</label>
+<input type="tel" id="telefone" placeholder="(11) 99999-9999">
 <label for="barbeiro">Escolha o barbeiro</label>
 <select id="barbeiro">
   <option>Rafael</option>
@@ -59,17 +250,36 @@
   <option>14:00</option>
   <option>15:00</option>
 </select>
-<button>Agendar</button>
+<div id="esperas"></div>
+<button id="agendar">Agendar</button>
+<button id="desistir" style="display: none; ">Desistir da remarcação</button>
+</div>
 <p id="mensagem"></p>
+<div data-aba="horarios">
 <h2>Meus agendamentos</h2>
+<h3>Próximos horários</h3>
+<p id="vazio">Nenhum horário marcado. Que tal agendar?</p>
 <ul id="lista"></ul>
+<div id="passados">
+<h3>Já passaram</h3>
+<ul id="listaPassados"></ul>
+</div>
+</div>
+</div>
+<nav class="menu">
+<button data-ir="inicio"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg>Início</button>
+<button data-ir="agendar"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>Agendar</button>
+<button data-ir="horarios"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Meus horários</button>
+</nav>
 <script>
-  const botao = document.querySelector("button");
+    const botao = document.getElementById("agendar");
   const mensagem = document.getElementById("mensagem");
       const agendamentos = JSON.parse(localStorage.getItem("agendamentos")) || [];
         const confirmados = JSON.parse(localStorage.getItem("confirmados")) || [];
           const espera = JSON.parse(localStorage.getItem("espera")) || [];
             const nomes = JSON.parse(localStorage.getItem("nomes")) || {};
+              const servicos = JSON.parse(localStorage.getItem("servicos")) || {};
+                const telefones = JSON.parse(localStorage.getItem("telefones")) || {};
               const filas = JSON.parse(localStorage.getItem("filas")) || {};
   for (const item of espera) {
     if (!filas[item]) {
@@ -78,15 +288,234 @@
   }
   localStorage.setItem("filas", JSON.stringify(filas));
   localStorage.removeItem("espera");
+    let remarcando = null;
+      const desistir = document.getElementById("desistir");
+  function sairRemarcar() {
+    remarcando = null;
+    document.getElementById("aviso").textContent = "";
+    document.getElementById("nome").value = "";
+    document.getElementById("telefone").value = "";
+    document.getElementById("dia").value = "";
+    desistir.style.display = "none";
+    botao.textContent = "Agendar";
+        atualizarHorarios();
+  }
+  desistir.onclick = function () {
+    sairRemarcar();
+    mensagem.textContent = "Remarcação cancelada. Nada mudou.";
+  };
+  function comecarRemarcar(item) {
+    remarcando = item;
+    document.getElementById("nome").value = nomes[item] || "";
+        document.getElementById("telefone").value = telefones[item] || "";
+        if (servicos[item]) {
+      document.getElementById("servico").value = servicos[item];
+    }
+    document.getElementById("barbeiro").value = item.split(" ")[0];
+    document.getElementById("aviso").textContent = `Remarcando: ${item}. Escolha o novo dia e horário.`;
+        abrirAba("agendar");
+        mensagem.textContent = "";
+    desistir.style.display = "block";
+    botao.textContent = "Confirmar remarcação";
+        atualizarHorarios();
+  }
               const amanha = new Date();
   amanha.setDate(amanha.getDate() + 1);
   const textoAmanha = amanha.toLocaleDateString("pt-BR");
+    let livre = null;
+  function acharProximo() {
+    for (let i = 0; i < 14; i++) {
+      const data = new Date();
+      data.setDate(data.getDate() + i);
+      const diaTexto = data.toLocaleDateString("pt-BR");
+      const dia = diaTexto.split("/").reverse().join("-");
+            if (ehDomingo(dia)) continue;
+      for (const opcaoHora of document.getElementById("horario").options) {
+        const hora = opcaoHora.value;
+        for (const opcaoBarbeiro of document.getElementById("barbeiro").options) {
+          const barbeiro = opcaoBarbeiro.value;
+          const ocupado = agendamentos.includes(`${barbeiro} ${diaTexto} ${hora}`);
+          const passou = new Date(`${dia}T${hora}`) < new Date();
+          if (!ocupado && !passou) {
+            return { barbeiro, dia, hora, data, i };
+          }
+        }
+      }
+    }
+    return null;
+  }
+  function mostrarProximo() {
+    livre = acharProximo();
+    const titulo = document.getElementById("tituloProximo");
+    const texto = document.getElementById("textoProximo");
+    const pegar = document.getElementById("pegar");
+    if (!livre) {
+      titulo.textContent = "Sem horário livre nos próximos 14 dias.";
+      texto.textContent = "Escolha uma data mais à frente ou entre na lista de espera.";
+      pegar.style.display = "none";
+      return;
+    }
+    let quando = livre.data.toLocaleDateString("pt-BR", { weekday: "long", day: "2-digit", month: "2-digit" });
+    if (livre.i === 0) quando = "hoje";
+    if (livre.i === 1) quando = "amanhã";
+    titulo.textContent = "Próximo horário livre:";
+    texto.textContent = `${quando} às ${livre.hora} com ${livre.barbeiro}`;
+    pegar.style.display = "block";
+  }
+    function entrarNaEspera(reserva) {
+    const nome = document.getElementById("nome").value.trim();
+    if (nome === "") {
+      mensagem.textContent = "Digite seu nome antes de entrar na espera.";
+      return;
+    }
+    const fila = filas[reserva] || [];
+    const posicao = fila.map((n) => n.toLowerCase()).indexOf(nome.toLowerCase()) + 1;
+    if (posicao > 0) {
+      mensagem.textContent = `Você já está na fila desse horário. Sua posição: ${posicao}ª.`;
+      return;
+    }
+    fila.push(nome);
+    filas[reserva] = fila;
+    localStorage.setItem("filas", JSON.stringify(filas));
+    mensagem.textContent = `Você é a ${fila.length}ª pessoa na lista de espera desse horário.`;
+  }
+    function atualizarHorarios() {
+    const barbeiro = document.getElementById("barbeiro").value;
+    const dia = document.getElementById("dia").value;
+    const diaTexto = dia.split("-").reverse().join("/");
+        const esperas = document.getElementById("esperas");
+    esperas.innerHTML = "";
+    for (const opcao of document.getElementById("horario").options) {
+      const hora = opcao.value.slice(0, 5);
+      const reserva = `${barbeiro} ${diaTexto} ${hora}`;
+      let marca = "";
+      if (agendamentos.includes(reserva) && reserva !== remarcando) {
+        marca = " (ocupado)";
+      }
+      if (dia !== "" && new Date(`${dia}T${hora}`) < new Date()) {
+        marca = " (já passou)";
+      }
+      opcao.value = hora;
+            if (ehDomingo(dia)) {
+        marca = " (fechado)";
+      }
+      opcao.textContent = hora + marca;
+            opcao.disabled = marca !== "";
+            if (marca === " (ocupado)") {
+        const botaoEspera = document.createElement("button");
+        botaoEspera.textContent = `Entrar na espera das ${hora}`;
+        botaoEspera.onclick = function () {
+          entrarNaEspera(reserva);
+        };
+        esperas.append(botaoEspera);
+      }
+    }
+        const campo = document.getElementById("horario");
+    if (campo.selectedIndex >= 0 && campo.options[campo.selectedIndex].disabled) {
+      campo.selectedIndex = -1;
+    }
+    const livres = [...campo.options].filter((o) => !o.disabled);
+    if (livres.length === 0) {
+      const cheio = document.createElement("p");
+      cheio.textContent = "Nenhum horário livre com esse barbeiro nesse dia.";
+            if (ehDomingo(dia)) {
+        cheio.textContent = "Fechado aos domingos. Escolha outro dia.";
+      }
+      esperas.prepend(cheio);
+    }
+  }
+  document.getElementById("barbeiro").onchange = atualizarHorarios;
+  document.getElementById("dia").onchange = atualizarHorarios;
+  window.onpageshow = atualizarHorarios;
+    function abrirAba(nome) {
+    document.querySelectorAll("[data-aba]").forEach((e) => { e.hidden = e.dataset.aba !== nome; });
+    document.querySelectorAll(".menu button").forEach((b) => b.classList.toggle("ativa", b.dataset.ir === nome));
+    window.scrollTo(0, 0);
+  }
+  document.querySelectorAll(".menu button").forEach((b) => {
+    b.onclick = function () {
+      mensagem.textContent = "";
+      abrirAba(b.dataset.ir);
+    };
+  });
+  abrirAba("inicio");
+    document.getElementById("irAgendar").onclick = function () {
+    mensagem.textContent = "";
+    abrirAba("agendar");
+  };
+  function criarCartoes(idCampo, idCaixa) {
+    for (const opcao of document.getElementById(idCampo).options) {
+      const cartao = document.createElement("button");
+      cartao.className = "opcao";
+      if (idCampo === "servico") {
+        const [nome, preco] = opcao.value.split(" - ");
+        const valor = document.createElement("b");
+        valor.textContent = preco;
+        cartao.append(nome, valor);
+      } else {
+        const letra = document.createElement("span");
+        letra.className = "letra";
+        letra.textContent = opcao.value[0];
+        cartao.append(letra, opcao.value);
+      }
+      cartao.onclick = function () {
+        document.getElementById(idCampo).value = opcao.value;
+        atualizarHorarios();
+        mensagem.textContent = "";
+        abrirAba("agendar");
+      };
+      document.getElementById(idCaixa).append(cartao);
+    }
+  }
+  criarCartoes("servico", "cartoesServicos");
+  criarCartoes("barbeiro", "cartoesBarbeiros");
+    function momento(item) {
+    const partes = item.split(" ");
+    const dia = partes[1].split("/").reverse().join("-");
+    return new Date(`${dia}T${partes[2]}`);
+  }
+    function ehDomingo(dia) {
+    return dia !== "" && new Date(`${dia}T12:00`).getDay() === 0;
+  }
+    document.getElementById("pegar").onclick = function () {
+    document.getElementById("barbeiro").value = livre.barbeiro;
+    document.getElementById("dia").value = livre.dia;
+    atualizarHorarios();
+    document.getElementById("horario").value = livre.hora;
+    mensagem.textContent = "";
+        abrirAba("agendar");
+    document.getElementById("nome").focus({ preventScroll: true });
+  };
         function mostrarLista() {
     const lista = document.getElementById("lista");
     lista.innerHTML = "";
-    for (const item of agendamentos) {
+        mostrarProximo();
+        atualizarHorarios();
+        if (remarcando && !agendamentos.includes(remarcando)) {
+      sairRemarcar();
+    }
+        const hoje = new Date();
+    hoje.setHours(0, 0, 0, 0);
+    const emOrdem = [...agendamentos].sort((a, b) => momento(a) - momento(b));
+    const proximos = emOrdem.filter((item) => momento(item) >= hoje);
+    const passados = emOrdem.filter((item) => momento(item) < hoje).reverse();
+    const listaPassados = document.getElementById("listaPassados");
+    listaPassados.innerHTML = "";
+    document.getElementById("vazio").style.display = proximos.length === 0 ? "block" : "none";
+    document.getElementById("passados").style.display = passados.length === 0 ? "none" : "block";
+    for (const item of [...proximos, ...passados]) {
       const linha = document.createElement("li");
-            linha.textContent = `${nomes[item] || "Sem nome"} - ${item}`;
+                        const letra = document.createElement("span");
+      letra.className = "letra";
+      letra.textContent = item[0];
+      const destaque = document.createElement("strong");
+      destaque.textContent = `${nomes[item] || "Sem nome"} - ${servicos[item] || "serviço não informado"}`;
+      linha.append(letra, destaque, item);
+            const telefone = document.createElement("span");
+      telefone.className = "telefone";
+      telefone.textContent = telefones[item] || "telefone não informado";
+      linha.append(telefone);
+                  linha.append(document.createElement("br"));
             const cancelar = document.createElement("button");
       cancelar.textContent = "Cancelar";
       cancelar.onclick = function () {
@@ -106,6 +535,12 @@
         }
       };
       linha.append(cancelar);
+            const remarcar = document.createElement("button");
+      remarcar.textContent = "Remarcar";
+      remarcar.onclick = function () {
+        comecarRemarcar(item);
+      };
+      linha.append(remarcar);
             if (confirmados.includes(item)) {
         linha.append("Presença confirmada");
       } else {
@@ -122,6 +557,25 @@
         }
       }
       lista.append(linha);
+            if (proximos.includes(item) && telefones[item]) {
+        const [barbeiro, dia, hora] = item.split(" ");
+        let quando = `no dia ${dia}`;
+        if (dia === new Date().toLocaleDateString("pt-BR")) quando = `hoje (${dia})`;
+        if (dia === textoAmanha) quando = `amanhã (${dia})`;
+        const primeiroNome = (nomes[item] || "").split(" ")[0];
+        const texto = `Oi, ${primeiroNome}! Aqui é da Barbearia Navalha de Ouro. Passando para confirmar seu horário: ${servicos[item]} com ${barbeiro}, ${quando} às ${hora}. Pode confirmar sua presença? Se precisar remarcar, é só me chamar por aqui.`;
+        const zap = document.createElement("a");
+        zap.className = "zap";
+        zap.textContent = "Chamar no WhatsApp";
+        zap.href = `https://wa.me/55${telefones[item].replace(/\D/g, "")}?text=${encodeURIComponent(texto)}`;
+        zap.target = "_blank";
+        zap.rel = "noopener";
+        linha.append(zap);
+      }
+            if (passados.includes(item)) {
+        linha.querySelectorAll("button").forEach((b) => b.remove());
+        listaPassados.append(linha);
+      }
             const partes = item.split(" ")[1].split("/");
       const data = new Date(partes[2], partes[1] - 1, partes[0]);
       const dias = Math.floor((new Date() - data) / 86400000);
@@ -142,12 +596,29 @@
       mensagem.textContent = "Digite seu nome antes de agendar.";
       return;
     }
+        const digitos = document.getElementById("telefone").value.replace(/\D/g, "");
+    if (digitos.length < 10 || digitos.length > 11) {
+      mensagem.textContent = "Digite um WhatsApp válido com DDD, só números.";
+      return;
+    }
             if (dia === "") {
       mensagem.textContent = "Escolha o dia antes de agendar.";
       return;
     }
         const reserva = `${barbeiro} ${dia} ${horario}`;
+            if (remarcando === reserva) {
+      mensagem.textContent = "Esse já é o seu horário atual. Escolha outro.";
+      return;
+    }
             const escolhido = new Date(`${document.getElementById("dia").value}T${horario}`);
+                if (ehDomingo(document.getElementById("dia").value)) {
+      mensagem.textContent = "A barbearia fecha aos domingos. Escolha outro dia, por favor.";
+      return;
+    }
+                if (horario === "") {
+      mensagem.textContent = "Escolha o horário antes de agendar.";
+      return;
+    }
     if (escolhido < new Date()) {
       mensagem.textContent = "Esse horário já passou. Escolha outro.";
       return;
@@ -172,15 +643,37 @@
       return;
     }
         agendamentos.push(reserva);
+            const antigo = remarcando;
+    if (antigo) {
+      agendamentos.splice(agendamentos.indexOf(antigo), 1);
+      if (confirmados.includes(antigo)) {
+        confirmados.splice(confirmados.indexOf(antigo), 1);
+        localStorage.setItem("confirmados", JSON.stringify(confirmados));
+      }
+    }
             if (filas[reserva]) {
       filas[reserva] = filas[reserva].filter((n) => n.toLowerCase() !== nome.toLowerCase());
       localStorage.setItem("filas", JSON.stringify(filas));
     }
             nomes[reserva] = nome;
+                servicos[reserva] = servico;
+                    telefones[reserva] = `(${digitos.slice(0, 2)}) ${digitos.slice(2, -4)}-${digitos.slice(-4)}`;
+    localStorage.setItem("telefones", JSON.stringify(telefones));
+    localStorage.setItem("servicos", JSON.stringify(servicos));
     localStorage.setItem("nomes", JSON.stringify(nomes));
         localStorage.setItem("agendamentos", JSON.stringify(agendamentos));
             mostrarLista();
 
             mensagem.textContent = `Confirmado, ${nome}! ${servico} com ${barbeiro} no dia ${dia} às ${horario}.`;
+                abrirAba("horarios");
+                if (antigo) {
+            mensagem.textContent = `Remarcado, ${nome}! ${servico}: de ${antigo} para ${reserva}.`;
+      const fila = filas[antigo] || [];
+      if (fila.length > 0) {
+        const primeiro = fila.shift();
+        localStorage.setItem("filas", JSON.stringify(filas));
+        mensagem.textContent += ` Horário vago! Oferecer para ${primeiro}: ${antigo}.`;
+      }
+    }
     };
 </script>
