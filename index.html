@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Navalha de Ouro</title>
+<style>
+  label, select, input, button {
+    display: block;
+    width: 100%;
+    margin-bottom: 12px;
+  }
+  body {
+      max-width: 400px;
+      margin: 0 auto;
+      padding: 20px;
+      font-family: Arial, sans-serif;
+    }
+        select, input, button {
+    box-sizing: border-box;
+    padding: 14px;
+    font-size: 16px;
+    border-radius: 8px;
+  }
+  button {
+    background: #b8860b;
+    color: white;
+    border: none;
+  }
+    li button {
+    width: auto;
+    padding: 8px 12px;
+    margin-top: 8px;
+    font-size: 14px;
+    background: white;
+    color: #b00020;
+    border: 1px solid #b00020;
+  }
+    </style>
+<h1>Barbearia Navalha de Ouro</h1>
+<label for="nome">Seu nome</label>
+<input type="text" id="nome" placeholder="Digite seu nome">
+<label for="barbeiro">Escolha o barbeiro</label>
+<select id="barbeiro">
+  <option>Rafael</option>
+  <option>Diego</option>
+  <option>Bruno</option>
+</select>
+<label for="servico">Escolha o serviço</label>
+<select id="servico">
+  <option>Corte - R$ 40</option>
+  <option>Barba - R$ 30</option>
+  <option>Corte e barba - R$ 60</option>
+</select>
+<label for="dia">Escolha o dia</label>
+<input type="date" id="dia">
+<label for="horario">Escolha o horário</label>
+<select id="horario">
+  <option>09:00</option>
+  <option>10:00</option>
+  <option>14:00</option>
+  <option>15:00</option>
+</select>
+<button>Agendar</button>
+<p id="mensagem"></p>
+<h2>Meus agendamentos</h2>
+<ul id="lista"></ul>
+<script>
+  const botao = document.querySelector("button");
+  const mensagem = document.getElementById("mensagem");
+      const agendamentos = JSON.parse(localStorage.getItem("agendamentos")) || [];
+        const confirmados = JSON.parse(localStorage.getItem("confirmados")) || [];
+          const espera = JSON.parse(localStorage.getItem("espera")) || [];
+            const nomes = JSON.parse(localStorage.getItem("nomes")) || {};
+              const filas = JSON.parse(localStorage.getItem("filas")) || {};
+  for (const item of espera) {
+    if (!filas[item]) {
+      filas[item] = [nomes["espera " + item] || "Cliente sem nome"];
+    }
+  }
+  localStorage.setItem("filas", JSON.stringify(filas));
+  localStorage.removeItem("espera");
+              const amanha = new Date();
+  amanha.setDate(amanha.getDate() + 1);
+  const textoAmanha = amanha.toLocaleDateString("pt-BR");
+        function mostrarLista() {
+    const lista = document.getElementById("lista");
+    lista.innerHTML = "";
+    for (const item of agendamentos) {
+      const linha = document.createElement("li");
+            linha.textContent = `${nomes[item] || "Sem nome"} - ${item}`;
+            const cancelar = document.createElement("button");
+      cancelar.textContent = "Cancelar";
+      cancelar.onclick = function () {
+        agendamentos.splice(agendamentos.indexOf(item), 1);
+                if (confirmados.includes(item)) {
+          confirmados.splice(confirmados.indexOf(item), 1);
+          localStorage.setItem("confirmados", JSON.stringify(confirmados));
+        }
+        localStorage.setItem("agendamentos", JSON.stringify(agendamentos));
+        mostrarLista();
+        mensagem.textContent = "Agendamento cancelado. O horário está livre.";
+                        const fila = filas[item] || [];
+        if (fila.length > 0) {
+          const primeiro = fila.shift();
+          localStorage.setItem("filas", JSON.stringify(filas));
+          mensagem.textContent = `Horário vago! Oferecer para ${primeiro}: ${item}.`;
+        }
+      };
+      linha.append(cancelar);
+            if (confirmados.includes(item)) {
+        linha.append("Presença confirmada");
+      } else {
+        const confirmar = document.createElement("button");
+        confirmar.textContent = "Confirmar presença";
+        confirmar.onclick = function () {
+          confirmados.push(item);
+          localStorage.setItem("confirmados", JSON.stringify(confirmados));
+          mostrarLista();
+        };
+        linha.append(confirmar);
+                if (item.includes(textoAmanha)) {
+          linha.append("Lembrete: seu horário é amanhã. Confirme ou cancele.");
+        }
+      }
+      lista.append(linha);
+            const partes = item.split(" ")[1].split("/");
+      const data = new Date(partes[2], partes[1] - 1, partes[0]);
+      const dias = Math.floor((new Date() - data) / 86400000);
+      if (dias >= 20) {
+        linha.append(` Já faz ${dias} dias do seu último horário. Que tal agendar de novo?`);
+      }
+    }
+  }
+  mostrarLista();
+
+  botao.onclick = function () {
+        const barbeiro = document.getElementById("barbeiro").value;
+    const servico = document.getElementById("servico").value;
+    const horario = document.getElementById("horario").value;
+        const dia = document.getElementById("dia").value.split("-").reverse().join("/");
+            const nome = document.getElementById("nome").value.trim();
+    if (nome === "") {
+      mensagem.textContent = "Digite seu nome antes de agendar.";
+      return;
+    }
+            if (dia === "") {
+      mensagem.textContent = "Escolha o dia antes de agendar.";
+      return;
+    }
+        const reserva = `${barbeiro} ${dia} ${horario}`;
+            const escolhido = new Date(`${document.getElementById("dia").value}T${horario}`);
+    if (escolhido < new Date()) {
+      mensagem.textContent = "Esse horário já passou. Escolha outro.";
+      return;
+    }
+    if (agendamentos.includes(reserva)) {
+      mensagem.textContent = "Esse horário já está ocupado. Escolha outro.";
+            const entrar = document.createElement("button");
+      entrar.textContent = "Entrar na lista de espera";
+            entrar.onclick = function () {
+        const fila = filas[reserva] || [];
+        const posicao = fila.map((n) => n.toLowerCase()).indexOf(nome.toLowerCase()) + 1;
+        if (posicao > 0) {
+          mensagem.textContent = `Você já está na fila desse horário. Sua posição: ${posicao}ª.`;
+          return;
+        }
+        fila.push(nome);
+        filas[reserva] = fila;
+        localStorage.setItem("filas", JSON.stringify(filas));
+        mensagem.textContent = `Você é a ${fila.length}ª pessoa na lista de espera desse horário.`;
+      };
+      mensagem.append(entrar);
+      return;
+    }
+        agendamentos.push(reserva);
+            if (filas[reserva]) {
+      filas[reserva] = filas[reserva].filter((n) => n.toLowerCase() !== nome.toLowerCase());
+      localStorage.setItem("filas", JSON.stringify(filas));
+    }
+            nomes[reserva] = nome;
+    localStorage.setItem("nomes", JSON.stringify(nomes));
+        localStorage.setItem("agendamentos", JSON.stringify(agendamentos));
+            mostrarLista();
+
+            mensagem.textContent = `Confirmado, ${nome}! ${servico} com ${barbeiro} no dia ${dia} às ${horario}.`;
+    };
+</script>
